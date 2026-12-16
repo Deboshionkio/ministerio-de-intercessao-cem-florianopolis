@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: #f6efe6;
+  --surface: #fffaf2;
+  --surface-2: #efe3d3;
+  --text: #2a1838;
+  --dim: #7a6a8a;
+  --border: #e2d3c0;
+  --accent: #b07d1e;
+  --accent-strong: #8a5f10;
+  --on-accent: #fff8ea;
+  --plum: #1b1026;
+  --plum-2: #2a1a3e;
+  --gold: #d9a441;
+  --rose: #c46a72;
+  --radius: 18px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #150b20;
+    --surface: #221335;
+    --surface-2: #2c1a44;
+    --text: #f6efe6;
+    --dim: #b8a8c8;
+    --border: #3d2857;
+    --accent: #d9a441;
+    --accent-strong: #eec27a;
+    --on-accent: #241503;
+    --rose: #e8a0a6;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.gold-rule {
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.55s ease both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  .flame {
+    animation: flame 2.2s ease-in-out infinite;
+    transform-origin: 50% 100%;
+  }
+  @keyframes flame {
+    0%, 100% { transform: scale(1) rotate(-1.5deg); opacity: 1; }
+    50% { transform: scale(1.08) rotate(1.5deg); opacity: 0.88; }
+  }
+}
+
+/* Safe-area helpers for the public web version (phones with notch). */
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
