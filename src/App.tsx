@@ -20,6 +20,7 @@ Users,
 X,
 } from "lucide-react";
 import { api, type Data } from "./api";
+import heroImg from "./assets/hero-oracao.webp";
 
 // Limites dos campos, iguais aos validados na API (api/actions.js).
 const FIELDS = {
@@ -342,7 +343,11 @@ export function App() {
 
       {/* Abertura */}
       <section className="relative overflow-hidden bg-[var(--plum)] text-[#f6efe6]">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#3d1f2b] via-[var(--plum)] to-[#7a5a1e] opacity-90" aria-hidden="true" />
+        <img
+          src={heroImg}
+          alt="Mãos em oração"
+          className="absolute inset-0 h-full w-full object-cover opacity-70"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--plum)]/40 via-transparent to-[var(--plum)]" />
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-16 sm:pb-20 sm:pt-24">
           <div className="rise max-w-2xl">
@@ -364,20 +369,12 @@ export function App() {
               >
                 <HandHeart size={19} /> Fazer meu pedido de oração
               </button>
-              <button
-                type="button"
-                onClick={() => scrollToId("escalas")}
-                className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3.5 font-semibold backdrop-blur"
-              >
-                <Users size={19} /> Ver escalas de intercessão
-              </button>
             </div>
           </div>
-          <div className="mt-12 grid max-w-2xl grid-cols-3 gap-3">
+          <div className="mt-12 grid max-w-xl grid-cols-2 gap-3">
             {[
               { value: prayingCount, label: prayingCount === 1 ? "pedido em oração" : "pedidos em oração" },
               { value: totalPrayed, label: totalPrayed === 1 ? "oração registrada" : "orações registradas" },
-              { value: members.length, label: members.length === 1 ? "intercessor no grupo" : "intercessores no grupo" },
             ].map((stat) => (
               <div key={stat.label} className="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur">
                 <p className="font-display text-3xl font-semibold text-[var(--gold)]">{stat.value}</p>
